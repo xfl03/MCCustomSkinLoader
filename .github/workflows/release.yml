@@ -92,27 +92,11 @@ jobs:
           name: CustomSkinLoader-Release-${{ github.run_number }}
           path: artifact
 
-      - uses: Kir-Antipov/mc-publish@v3
-        with:
-          modrinth-id: idMHQ4n2
-          modrinth-featured: true
-          modrinth-unfeature-mode: subset
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          curseforge-id: 286924
-          curseforge-token: ${{ secrets.CURSEFORGE_API_KEY }}
-          name: ${{ needs.build.outputs.mod_name }}_${{ needs.build.outputs.edition }}_${{ needs.build.outputs.short_version }}
-          version: ${{ needs.build.outputs.short_version }}-${{ needs.build.outputs.edition }}
-          version-type: release
-          loaders: |
-            ${{ needs.build.outputs.loaders }}
-          game-versions: |
-            ${{ needs.build.outputs.game_versions }}
-          environment: client
-          game-version-filter: releases
-          java: |
-            ${{ needs.build.outputs.java }}
-          retry-attempts: 2
-          retry-delay: 10000
-          fail-mode: fail
-          files: |
-            artifact/*.jar
+      - name: Publish to CurseForge and Modrinth
+        shell: pwsh
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+        run: |
+          ./.github/scripts/Publish-ModSites.ps1 -ModName '${{ needs.build.outputs.mod_name }}' -Edition '${{ needs.build.outputs.edition }}' -ShortVersion '${{ needs.build.outputs.short_version }}' -Loaders '${{ needs.build.outputs.loaders }}' -GameVersions '${{ needs.build.outputs.game_versions }}' -Java '${{ needs.build.outputs.java }}'
