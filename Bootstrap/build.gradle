@@ -19,6 +19,7 @@ jar {
             "Specification-Title"     : "CustomSkinLoader",
             "Specification-Vendor"    : "xfl03",
             "Specification-Version"   : "1",
+            "Embedded-Dependencies-Mod": "META-INF/jar-jar/CustomSkinLoader-Common.jar",
             "Implementation-Title"    : "CustomSkinLoader",
             "Implementation-Version"  : rootProject.ext.modFullVersion,
             "Implementation-Vendor"   : "xfl03",
