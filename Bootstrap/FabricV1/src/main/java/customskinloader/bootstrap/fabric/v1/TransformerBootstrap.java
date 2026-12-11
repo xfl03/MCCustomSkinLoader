@@ -1,7 +1,9 @@
 package customskinloader.bootstrap.fabric.v1;
 
+import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +44,19 @@ final class TransformerBootstrap {
         } catch (Exception exception) {
             LOGGER.error("Failed to prepare CustomSkinLoader runtime artifacts for Fabric", exception);
             throw new IllegalStateException("Failed to prepare CustomSkinLoader runtime artifacts for Fabric", exception);
+        }
+
+        // The Common runtime initializes lazily, on the first skin load (after joining a world), so the
+        // documented LocalSkin folders would otherwise not exist until then. Create them at startup.
+        Path localSkinDir = FabricLoader.getInstance().getGameDir()
+                .resolve("CustomSkinLoader").resolve("LocalSkin");
+        try {
+            Files.createDirectories(localSkinDir.resolve("skins"));
+            Files.createDirectories(localSkinDir.resolve("capes"));
+            Files.createDirectories(localSkinDir.resolve("elytras"));
+            LOGGER.info("Ensured CustomSkinLoader/LocalSkin folders exist: " + BootstrapLogger.formatPath(localSkinDir));
+        } catch (IOException exception) {
+            LOGGER.warn("Failed to ensure CustomSkinLoader/LocalSkin folders exist: " + BootstrapLogger.formatPath(localSkinDir));
         }
     }
 
