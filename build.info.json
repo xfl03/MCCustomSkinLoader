@@ -1,7 +1,7 @@
 {
     "mod_group": "customskinloader",
     "mod_name": "CustomSkinLoader",
-    "mod_version": "15.1",
+    "mod_version": "15.2",
     "edition": "Universal",
 
     "loaders": [
