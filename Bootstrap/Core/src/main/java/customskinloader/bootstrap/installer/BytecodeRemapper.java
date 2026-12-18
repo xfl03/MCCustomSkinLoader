@@ -1,6 +1,5 @@
 package customskinloader.bootstrap.installer;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -231,7 +230,7 @@ final class BytecodeRemapper extends Remapper {
             try (InputStream classInputStream = inputStream) {
                 return this.readClassInheritance(new ClassReader(classInputStream), true);
             }
-        } catch (IOException ignored) {
+        } catch (Exception ignored) {
             return null;
         }
     }

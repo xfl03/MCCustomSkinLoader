@@ -100,11 +100,8 @@ public final class SkinManagerPatch extends PatchSupport {
             this.replaceGetTexturesWithFakeUserProfile(context, context.findMethod(SKIN_MANAGER, "lambda$registerSkins$4",
                 "(" + objectDesc(GAME_PROFILE) + "Z" + objectDesc(SKIN_MANAGER_SKIN_TEXTURE_CALLBACK) + ")V")));
 
-        // 23w42a ~ 25w33a (1.20.3 ~ 1.21.8)
-        this.rule("skin-manager.cache-key.v1", SKIN_MANAGER, "[765,772],[0x4000009D,0x40000106]", context ->
-            this.redirectCacheKeyConstruction(context, context.findMethod(SKIN_MANAGER, "getOrLoad", "(" + objectDesc(GAME_PROFILE) + ")" + objectDesc(COMPLETABLE_FUTURE))));
-        // 25w34a+ (1.21.9+)
-        this.rule("skin-manager.cache-key.v2", SKIN_MANAGER, "[773,800],[804,0x40000000],[0x40000107,]", context ->
+        // 23w42a+ (1.20.3+)
+        this.rule("skin-manager.cache-key", SKIN_MANAGER, "[765,800],[804,0x40000000],[0x4000009D,]", context ->
             this.redirectCacheKeyConstruction(context, context.findMethod(SKIN_MANAGER, "get", "(" + objectDesc(GAME_PROFILE) + ")" + objectDesc(COMPLETABLE_FUTURE))));
 
         // 23w31a+ (1.20.2+)

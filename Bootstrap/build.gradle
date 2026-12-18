@@ -41,7 +41,6 @@ jar {
     })
 
     into('META-INF/jar-jar') {
-        // Bundle the runtime payload with Bridge so Bridge owns releasing the Universal jar.
         from(commonJarTask.flatMap { it.archiveFile })
         rename { 'CustomSkinLoader-Common.jar' }
     }
