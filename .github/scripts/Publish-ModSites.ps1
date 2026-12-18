@@ -57,7 +57,7 @@ try {
         primary_file   = "file"
         environment    = "client_only"
     }
-    $resp = Invoke-WebRequest -Uri "https://api.modrinth.com/v2/version" -Method Post -Headers @{ Authorization = $env:MODRINTH_TOKEN } -Form @{ data = $data; file = $jar }
+    $resp = Invoke-WebRequest -Uri "https://api.modrinth.com/v2/version" -Method Post -Headers @{ Authorization = $env:MODRINTH_TOKEN } -Form ([ordered]@{ data = $data; file = $jar })
     # Modrinth validates the loaders/game_versions combination on creation (e.g. fabric combined with versions before 18w43b is rejected),
     # so not every loader can be selected up front. Updates skip that validation, so loaders are created first and versions are added after.
     $versionId = ($resp.Content | ConvertFrom-Json).id
