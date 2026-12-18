@@ -23,7 +23,7 @@ public class ForgeMod {
         try {
             this.setExtensionPoint();
         } catch (Throwable ignored) {
-            // before forge-1.13.2-25.0.103
+            // forge-1.13.2-25.0.103- & forge-26.4-67.0.6+
         }
     }
 
@@ -33,7 +33,7 @@ public class ForgeMod {
             // 1.13.2 ~ 1.16.5
             ModLoadingContext.get().registerExtensionPoint(ExtensionPoint.DISPLAYTEST, () -> Pair.of(() -> "customskinloader", (remote, isServer) -> isServer));
         } catch (Throwable ignored) {
-            // 1.17.1+
+            // 1.17.1 ~ 26.4
             ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class, () -> (Object) new IExtensionPoint.DisplayTest(() -> "customskinloader", (remote, isServer) -> isServer));
         }
     }
